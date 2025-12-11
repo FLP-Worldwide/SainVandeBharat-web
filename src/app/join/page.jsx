@@ -59,7 +59,7 @@ export default function JoinPage() {
 
     setLoading(true);
     try {
-      const res = await authApi.post("/auth/login", { phone: phone });
+      const res = await authApi.post("/auth/account/login", { phone: phone });
 
       if (res?.data?.success) {
         message.success(res.data.message || "OTP sent!");
@@ -83,7 +83,7 @@ export default function JoinPage() {
 
     setLoading(true);
     try {
-      const res = await authApi.post("/auth/verify", { phone: phone, otp: otp });
+      const res = await authApi.post("/auth/account/verify", { phone: phone, otp: otp });
 
       // success with token => finished login
       if (res?.data?.success && res?.data?.token) {
@@ -137,7 +137,7 @@ export default function JoinPage() {
         referredBy: values.referredBy || "", // blank by default per your request
       };
 
-      const res = await authApi.post("/auth/complete", payload);
+      const res = await authApi.post("/auth/account/complete", payload);
 
       if (res?.data?.success && res?.data?.token) {
         const token = res.data.token;
